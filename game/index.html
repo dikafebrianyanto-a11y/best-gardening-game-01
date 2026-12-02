@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senja Kebun — game berkebun 28 hari</title>
+<link rel="stylesheet" href="css/garden.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🌻 Senja Kebun</div>
+  <div class="season" id="seasonLabel">🌸 Musim Semi</div>
+  <div class="day" id="dayLabel">Hari 1 / 28</div>
+  <div class="calendar" id="calendarStrip"></div>
+  <div class="weather"><span id="weatherToday">☀️ Cerah</span> · <span id="weatherTomorrow">Besok: ⛅ Mendung</span></div>
+  <div class="coins" id="coins">40🪙</div>
+</header>
+
+<div class="goal-wrap">
+  <div class="goal-text" id="goalText">Target 400🪙 — 40🪙 (10%)</div>
+  <div class="goal-track"><div class="goal-bar" id="goalBar"></div></div>
+  <div class="water" id="waterLabel">💧 Air: 12/12</div>
+</div>
+<div class="demand" id="demandBanner">🔥 Permintaan hari ini: Tomat — harga jual x1,5!</div>
+
+<main class="layout">
+  <aside class="panel left">
+    <h2>Perkakas <span class="hint">(tombol 1–8)</span></h2>
+    <div id="toolBar" class="tools"></div>
+    <h2>Cara main</h2>
+    <ol class="help">
+      <li>Cangkul petak rumput (1).</li>
+      <li>Pilih benih (2–6) lalu klik petak.</li>
+      <li>Siram (7) — tanah basah tumbuh cepat.</li>
+      <li>Panen (8) saat berkilau emas, lalu Jual.</li>
+      <li>Akhiri hari (Spasi) — tanaman tumbuh semalam.</li>
+    </ol>
+    <p class="tip">⭐ = favorit musim: tumbuh lebih cepat, jual lebih mahal.<br>🌧️ Hujan menyiram semua bedengan gratis.</p>
+  </aside>
+
+  <section class="stage">
+    <canvas id="gardenCanvas" width="960" height="600"></canvas>
+    <div class="toast" id="toast"></div>
+    <div class="stage-actions">
+      <button id="endDayBtn" class="primary">🌙 Akhiri Hari (Spasi)</button>
+      <button id="muteBtn">🔊 Suara</button>
+      <button id="musicBtn">🎵 Musik</button>
+      <button id="restartBtn">↺ Musim Baru</button>
+    </div>
+  </section>
+
+  <aside class="panel right">
+    <h2>🌱 Toko Benih</h2>
+    <div id="seedShop"></div>
+    <h2>🧺 Keranjang Panen</h2>
+    <div id="basketList"></div>
+    <div class="basket-foot">
+      <span>Total: <b id="basketValue">0🪙</b></span>
+      <button id="sellBtn" class="primary">Jual Panen</button>
+    </div>
+    <h2>📜 Catatan Kebun</h2>
+    <ul id="logList" class="log"></ul>
+  </aside>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <button id="modalClose" class="primary">Lanjut</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
